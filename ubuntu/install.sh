@@ -70,7 +70,9 @@ echo "   https://software-download.microsoft.com/)."
 echo "4. PASTE THAT URL BELOW when prompted. Do not paste a local file path."
 echo
 read -rp "Paste Microsoft Windows 10 64-bit ISO URL here: " ISO_URL
-[[ "$ISO_URL" =~ ^https://(software-download\.microsoft\.com|download\.microsoft\.com)/ ]] || fail "Use a direct HTTPS ISO URL from Microsoft's download domain."
+
+[[ "$ISO_URL" =~ ^https://(software-download\.microsoft\.com|download\.microsoft\.com|software\.download\.prss\.microsoft\.com)/ ]] || fail "Use a direct HTTPS ISO URL from Microsoft's download domain."
+
 echo
 
 echo -e "${GREEN}[1/7] Installing QEMU, noVNC, websockify and utilities...${RESET}"
