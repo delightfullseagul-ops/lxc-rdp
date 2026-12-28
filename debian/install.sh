@@ -193,7 +193,7 @@ read -rsp "Paste your Cloudflare Tunnel token: " CF_TOKEN
 echo
 [[ -n "$CF_TOKEN" ]] || { echo "Token cannot be empty."; exit 1; }
 install -d -m 0755 /etc/cloudflared
-printf 'TUNNEL_TOKEN=%s\\n' "$CF_TOKEN" > /etc/cloudflared/wrdp.env
+printf 'TUNNEL_TOKEN=%s\n' "$CF_TOKEN" > /etc/cloudflared/wrdp.env
 chmod 600 /etc/cloudflared/wrdp.env
 cat > /etc/systemd/system/wrdp-cloudflared.service <<'UNIT'
 [Unit]
@@ -204,7 +204,7 @@ Wants=network-online.target
 [Service]
 Type=simple
 EnvironmentFile=/etc/cloudflared/wrdp.env
-ExecStart=/usr/bin/cloudflared tunnel run --no-autoupdate --token \${TUNNEL_TOKEN}
+ExecStart=/usr/bin/cloudflared tunnel run --no-autoupdate --token ${TUNNEL_TOKEN}
 Restart=always
 RestartSec=5
 
